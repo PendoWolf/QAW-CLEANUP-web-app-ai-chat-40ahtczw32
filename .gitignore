@@ -5,3 +5,6 @@ build/
 .env.local
 .DS_Store
 *.tsbuildinfo
+# Novus by Pendo build ID: generated module and private build manifest
+web/src/pendo-build.js
+.pendo-build/
