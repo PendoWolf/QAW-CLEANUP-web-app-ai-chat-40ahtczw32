@@ -4,9 +4,12 @@
   "private": true,
   "type": "module",
   "scripts": {
+    "predev": "npm run pendo:build-create",
     "dev": "vite",
-    "build": "tsc -b && vite build",
-    "preview": "vite preview"
+    "build": "npm run pendo:build-create && tsc -b && vite build && npm run pendo:build-register",
+    "preview": "vite preview",
+    "pendo:build-create": "pendo build create --manifest=.pendo-build/manifest.json --output=src/pendo-build.js",
+    "pendo:build-register": "pendo build register --manifest=.pendo-build/manifest.json --apiKey=7870efb3-85ed-418c-a1d2-fd015570ebb4 --env=io --endpoint=https://data.pendo-dev.pendo-dev.com"
   },
   "dependencies": {
     "react": "^18.3.1",
@@ -14,6 +17,7 @@
     "react-router-dom": "^6.30.3"
   },
   "devDependencies": {
+    "@pendo/web-sdk": "^2.352.0",
     "@types/react": "^18.3.12",
     "@types/react-dom": "^18.3.1",
     "@vitejs/plugin-react": "^4.3.4",
